@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Index</title>
+</head>
+<body>
+  {% if starred_tasks %}
+    <ul>
+      {% for task in starred_tasks %}
+        <li> {{ task }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p> You currently have no starred tasks </p>
+  {% endif %}
+  {% if user_task_lists %}
+    <ul>
+      {% for task_list in user_task_lists %}
+        <li> {{ task_list }} {{ task_list.tasks.all }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p> You currently have no lists </p>
+  {% endif %}
+</body>
+</html>
